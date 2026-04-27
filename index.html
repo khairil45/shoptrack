@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Catatan Belanja</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#000000",
+                        "primary-container": "#131b2e",
+                        "on-primary-container": "#7c839b",
+                        "background": "#fcf8fa",
+                        "surface": "#fcf8fa",
+                        "on-surface": "#1b1b1d",
+                        "on-surface-variant": "#45464d",
+                        "outline-variant": "#c6c6cd",
+                        "error": "#ba1a1a",
+                    },
+                    fontFamily: {
+                        "inter": ["Inter", "sans-serif"],
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .pb-safe {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+    </style>
+</head>
+
+<body class="bg-background font-inter text-on-surface antialiased">
+    <header
+        class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-4 h-16 bg-white border-b border-slate-200 shadow-sm">
+        <div class="flex items-center gap-3">
+            <span class="text-xl font-bold tracking-tight text-slate-900">Catatan Belanja</span>
+        </div>
+        <!-- <div class="flex items-center gap-4">
+            <button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors">
+                <span class="material-symbols-outlined">history</span>
+            </button>
+        </div> -->
+    </header>
+
+    <main class="pt-24 pb-32 px-4 max-w-2xl mx-auto space-y-8">
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white p-5 border border-outline-variant rounded-xl shadow-sm">
+                <label class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider block mb-2">Uang
+                    Dibawa</label>
+                <div class="relative">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant font-medium">Rp</span>
+                    <input id="cashInput"
+                        class="w-full pl-10 pr-3 py-3 border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary-container outline-none text-xl font-bold"
+                        placeholder="0" type="number" />
+                </div>
+            </div>
+
+            <div class="bg-primary-container p-5 rounded-xl shadow-md text-white flex flex-col justify-between">
+                <div>
+                    <label class="text-xs font-semibold opacity-70 uppercase tracking-wider block mb-1">Estimasi
+                        Sisa</label>
+                    <p id="balanceDisplay" class="text-2xl font-bold">Rp 0</p>
+                </div>
+                <div class="mt-3 w-full bg-white/20 h-1.5 rounded-full overflow-hidden">
+                    <div class="bg-white h-full w-[100%]" id="budgetProgress"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-white p-5 rounded-xl border border-outline-variant shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="font-bold text-on-surface">Tambah Barang</h2>
+                <button id="resetBtn"
+                    class="text-error text-xs font-bold flex items-center gap-1 hover:opacity-70 transition-opacity">
+                    <span class="material-symbols-outlined text-[18px]">restart_alt</span>
+                    RESET
+                </button>
+            </div>
+            <form id="itemForm" class="flex flex-col md:flex-row gap-3">
+                <div class="flex-grow">
+                    <input id="itemName"
+                        class="w-full px-4 py-3 border border-outline-variant rounded-lg bg-white focus:ring-2 focus:ring-primary-container outline-none"
+                        placeholder="Nama barang..." type="text" required />
+                </div>
+                <div class="w-full md:w-24">
+                    <input id="itemQty"
+                        class="w-full px-4 py-3 border border-outline-variant rounded-lg bg-white focus:ring-2 focus:ring-primary-container outline-none"
+                        placeholder="Qty" type="number" value="1" required />
+                </div>
+                <button
+                    class="bg-primary text-white px-6 py-3 rounded-lg font-bold flex items-center justify-center gap-2 active:scale-95 transition-transform">
+                    <span class="material-symbols-outlined">add</span>
+                    Tambah
+                </button>
+            </form>
+        </section>
+
+        <section class="space-y-4">
+            <h3 class="text-sm font-bold text-on-surface-variant flex items-center gap-2 uppercase tracking-widest">
+                <span class="material-symbols-outlined text-lg">shopping_basket</span>
+                Daftar Belanja
+            </h3>
+
+            <div id="itemList" class="space-y-3">
+                <p class="text-center py-10 text-gray-400 italic">Belum ada barang di daftar.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer
+        class="fixed bottom-0 left-0 w-full z-50 bg-white/90 backdrop-blur-md border-t border-slate-200 px-6 py-4 pb-safe flex items-center justify-between shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+        <div class="flex flex-col">
+            <span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">Total Belanja</span>
+            <span id="totalDisplay" class="text-xl font-black text-on-background">Rp 0</span>
+        </div>
+        <div class="flex gap-2">
+            <div class="h-10 w-10 bg-slate-100 rounded-full flex items-center justify-center text-slate-400">
+                <span class="material-symbols-outlined">payments</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
